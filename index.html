@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 3 of 28 🖤</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+    font-family: 'Playfair Display', serif;
+    color: #f8e8f5;
+    overflow-x: hidden;
+}
+
+/* Scrapbook paper container */
+.scrapbook {
+    max-width: 800px;
+    margin: 80px auto;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(8px);
+    position: relative;
+}
+
+/* Tape effect */
+.scrapbook::before {
+    content: "";
+    width: 120px;
+    height: 25px;
+    background: rgba(255,255,255,0.3);
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    border-radius: 5px;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    font-size: 50px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.name {
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 35px;
+    color: #ff9ed6;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* Hidden note */
+.secret {
+    display: none;
+    margin-top: 30px;
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 24px;
+    color: #ffc4ec;
+}
+
+button {
+    background: transparent;
+    border: 2px solid #ff9ed6;
+    color: #ff9ed6;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #ff9ed6;
+    color: #1c1c2b;
+}
+
+/* Floating sparkles */
+.sparkle {
+    position: fixed;
+    bottom: -10px;
+    color: #fff;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scrapbook">
+    <h1>Day 3 of 28 🖤</h1>
+
+    <p class="name">LWANDO,</p>
+
+    <p>
+        Sometimes I sit in the quiet and think about how much you actually mean to me.
+        Not just in loud, obvious ways. But in the soft ways. The hidden ways.
+        The ways that feel like comfort at 2am.
+    </p>
+
+    <p>
+        I don’t think you understand how much I appreciate you.
+        The way you stay. The way you try. The way you exist so gently in my world.
+        Even when you think you’re doing “nothing”, you’re doing everything.
+    </p>
+
+    <p>
+        You are more important to me than you realize.
+        And I need you to know that I see you.
+        I appreciate you more than you think.
+        More than you notice.
+        More than you probably believe.
+    </p>
+
+    <button onclick="showSecret()">Open the folded note 🖤</button>
+
+    <div class="secret" id="hiddenNote">
+        You are not taken for granted.
+        You are cherished.
+        You are chosen.
+        Every single day.
+    </div>
+</div>
+
+<script>
+function showSecret() {
+    document.getElementById("hiddenNote").style.display = "block";
+}
+
+/* Sparkles */
+setInterval(function() {
+    var sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.fontSize = Math.random() * 15 + 10 + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(function() {
+        sparkle.remove();
+    }, 6000);
+}, 400);
+</script>
+
+</body>
+</html>
